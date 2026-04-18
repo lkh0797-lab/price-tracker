@@ -1,0 +1,62 @@
+# 모든 운영 값은 이 파일에 집중. 코드에 하드코딩 금지.
+
+app:
+  timezone: Asia/Seoul
+
+data:
+  # pykrx 호출 간 최소 대기(초). 대량 호출 시 rate limit 회피용.
+  pykrx_rate_limit_sec: 0.3
+  # 최근 거래일 조회용 룩백 (주말/공휴일 커버)
+  latest_close_lookback_days: 10
+
+watchlist:
+  # R:R 게이트 — 이 값 미만은 확인 체크박스 강제
+  rr_ratio_min: 3.0
+  # 매수 근거(thesis) 최소 글자 수
+  thesis_min_length: 20
+  # 상태 화이트리스트
+  statuses:
+    - 관찰중
+    - 타점근접
+    - 매수완료
+    - 이탈
+    - 보류
+  # 패턴 타입 화이트리스트
+  patterns:
+    - VCP
+    - CAN_SLIM
+    - 지지선
+    - 신고가
+    - 기타
+  # 기본 상태
+  default_status: 관찰중
+
+proximity:
+  # 근접도 색상 기준 (절대값 %)
+  red_pct: 1.0
+  orange_pct: 3.0
+  yellow_pct: 5.0
+  # 이 값 이내로 근접하면 status를 자동으로 '타점근접'으로 전환
+  auto_transition_pct: 3.0
+
+alerts:
+  # 같은 종목 + 같은 alert_type 재발송 쿨다운
+  cooldown_hours: 24
+  triggers:
+    - type: 근접_5pct
+      threshold_pct: 5.0
+    - type: 근접_3pct
+      threshold_pct: 3.0
+    - type: 터치
+      threshold_pct: 1.0
+    - type: 손절터치
+      threshold_pct: 0.0  # 손절가 하회 시 (별도 로직)
+
+chart:
+  default_lookback_days: 180
+  moving_averages: [20, 60, 120]
+
+export:
+  folder: exports
+  # '가격이력' 시트 lookback (일)
+  history_days: 30
